@@ -595,6 +595,139 @@ main {
   animation: wobbleBeg 0.6s ease-in-out infinite;
 }
 
+/* Shocked — wide eyes, O-mouth, arms up (fakeout screen) */
+.bear--shocked .bear__eye {
+  width: 12px;
+  height: 12px;
+  top: 22px;
+  border-radius: 50%;
+}
+
+.bear--shocked .bear__eye--left {
+  left: 14px;
+}
+
+.bear--shocked .bear__eye--right {
+  right: 14px;
+}
+
+.bear--shocked .bear__mouth {
+  width: 12px;
+  height: 12px;
+  border: 2.5px solid var(--text-brown);
+  border-radius: 50%;
+  top: 39px;
+  background: transparent;
+}
+
+.bear--shocked .bear__arm--left {
+  transform: rotate(-70deg) translateY(-15px);
+}
+
+.bear--shocked .bear__arm--right {
+  transform: rotate(70deg) translateY(-15px);
+}
+
+.bear--shocked .bear__blush {
+  opacity: 0.9;
+}
+
+/* Stumble — first no: tilts backward, one arm flails */
+.bear--stumble {
+  animation: stumbleBack 0.6s ease-out forwards;
+}
+
+.bear--stumble .bear__mouth {
+  border-bottom: none;
+  border-top: 2.5px solid var(--text-brown);
+  border-radius: 50% 50% 0 0;
+  top: 43px;
+}
+
+.bear--stumble .bear__tear--left {
+  opacity: 1;
+  animation: tearFall 1.5s ease-in infinite;
+}
+
+.bear--stumble .bear__eye {
+  height: 6px;
+}
+
+.bear--stumble .bear__arm--left {
+  transform: rotate(-60deg) translateY(-10px);
+}
+
+/* Knees — second no: drops down, arms reach up pleadingly */
+.bear--knees {
+  animation: dropToKnees 0.5s ease-out forwards;
+}
+
+.bear--knees .bear__mouth {
+  border-bottom: none;
+  border-top: 2.5px solid var(--text-brown);
+  border-radius: 50% 50% 0 0;
+  top: 43px;
+  width: 20px;
+}
+
+.bear--knees .bear__tear--left,
+.bear--knees .bear__tear--right {
+  opacity: 1;
+  animation: tearFall 1.2s ease-in infinite;
+}
+
+.bear--knees .bear__tear--right {
+  animation-delay: 0.4s;
+}
+
+.bear--knees .bear__eye {
+  height: 5px;
+}
+
+.bear--knees .bear__arm--left {
+  transform: rotate(-50deg) translateY(-12px);
+}
+
+.bear--knees .bear__arm--right {
+  transform: rotate(50deg) translateY(-12px);
+}
+
+/* Collapsed — third no: topples sideways, flattened */
+.bear--collapsed {
+  animation: fallOver 0.7s ease-out forwards;
+}
+
+.bear--collapsed .bear__mouth {
+  border-bottom: none;
+  border-top: 2.5px solid var(--text-brown);
+  border-radius: 50% 50% 0 0;
+  top: 43px;
+  width: 22px;
+}
+
+.bear--collapsed .bear__tear--left,
+.bear--collapsed .bear__tear--right {
+  opacity: 1;
+  animation: tearFall 0.8s ease-in infinite;
+}
+
+.bear--collapsed .bear__tear--right {
+  animation-delay: 0.3s;
+}
+
+.bear--collapsed .bear__eye {
+  height: 3px;
+  width: 10px;
+}
+
+.bear--collapsed .bear__arm--left {
+  transform: rotate(10deg);
+}
+
+.bear--collapsed .bear__arm--right {
+  transform: rotate(-10deg);
+}
+
 /* Ecstatic — heart eyes, jumping */
 .bear--ecstatic .bear__eye {
   width: 12px;
@@ -722,6 +855,44 @@ main {
     transform: translateY(18px);
     opacity: 0;
   }
+}
+
+/* Stumble backward — first no dramatic reaction */
+@keyframes stumbleBack {
+  0% { transform: rotate(0deg); }
+  30% { transform: rotate(-20deg); }
+  50% { transform: rotate(5deg); }
+  70% { transform: rotate(-10deg); }
+  100% { transform: rotate(-8deg); }
+}
+
+/* Drop to knees — second no dramatic reaction */
+@keyframes dropToKnees {
+  0% { transform: translateY(0) scaleY(1); }
+  40% { transform: translateY(25px) scaleY(0.65); }
+  60% { transform: translateY(15px) scaleY(0.75); }
+  100% { transform: translateY(20px) scaleY(0.7); }
+}
+
+/* Fall over sideways — third no dramatic reaction */
+@keyframes fallOver {
+  0% { transform: rotate(0deg) scaleY(1); }
+  30% { transform: rotate(30deg) scaleY(0.9); }
+  60% { transform: rotate(70deg) scaleY(0.6); }
+  80% { transform: rotate(95deg) scaleY(0.5); }
+  100% { transform: rotate(90deg) scaleY(0.5); }
+}
+
+/* Get up and beg — recovery animation for screen-no3 */
+@keyframes getUpAndBeg {
+  0% { transform: rotate(90deg) scaleY(0.5); }
+  40% { transform: rotate(30deg) scaleY(0.7); }
+  70% { transform: rotate(-5deg) scaleY(0.95); }
+  100% { transform: rotate(0deg) scaleY(1); }
+}
+
+.bear--get-up-and-beg {
+  animation: getUpAndBeg 0.8s ease-out forwards;
 }
 
 /* Begging wobble */
@@ -853,6 +1024,61 @@ main {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* =============================================
+   SUBTITLE (fakeout screen)
+   ============================================= */
+.subtitle {
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  color: var(--honey-dark);
+  line-height: 1.4;
+}
+
+/* =============================================
+   BUTTON SCALING PER SCREEN
+   ============================================= */
+#screen-no1 .btn--yes {
+  transform: scale(1.1);
+}
+
+#screen-no1 .btn--no {
+  transform: scale(0.9);
+}
+
+#screen-no2 .btn--yes {
+  transform: scale(1.3);
+}
+
+#screen-no3 .btn--yes {
+  transform: scale(1.4);
+}
+
+/* =============================================
+   DODGE ZONE (Runaway No Button)
+   ============================================= */
+.dodge-zone {
+  position: relative;
+  width: 100%;
+  height: 80px;
+  max-width: 320px;
+}
+
+.btn--dodge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+  white-space: nowrap;
+  transition: none;
+  opacity: 0.7;
+  z-index: 5;
+}
+
+.btn--dodge-shrunk {
+  font-size: clamp(0.7rem, 2vw, 0.9rem) !important;
+  padding: 0.5rem 1rem !important;
+  opacity: 0.5 !important;
 }
 
 /* =============================================

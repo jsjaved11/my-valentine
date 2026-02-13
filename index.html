@@ -75,6 +75,21 @@
       <div class="particles" aria-hidden="true"></div>
     </section>
 
+    <!-- ===== SCREEN: FAKEOUT (Too Eager) ===== -->
+    <section id="screen-fakeout" class="screen">
+      <div class="screen__content">
+        <h2 class="title" id="fakeout-title">Wait... you said yes THAT fast?? 👀</h2>
+        <p class="subtitle" id="fakeout-subtitle">Are you really sure? No take-backs!</p>
+
+        <div class="honey-bear-placeholder"></div>
+
+        <div class="buttons" id="fakeout-buttons">
+          <button class="btn btn--yes" data-answer="yes">YES I'm sure!! 💛</button>
+          <button class="btn btn--no" data-answer="no" id="fakeout-think-btn">Hmm let me think...</button>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== SCREEN 2: FIRST NO ===== -->
     <section id="screen-no1" class="screen">
       <div class="screen__content">
@@ -104,7 +119,10 @@
 
         <div class="buttons">
           <button class="btn btn--yes" data-answer="yes">Okay fine, YES! 💛</button>
-          <button class="btn btn--no" data-answer="no">Still no...</button>
+        </div>
+        <!-- Dodge zone for runaway No button -->
+        <div class="dodge-zone">
+          <button class="btn btn--no btn--dodge" data-answer="no" id="dodge-btn">Still no...</button>
         </div>
       </div>
     </section>
