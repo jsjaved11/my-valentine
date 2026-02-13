@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Bee My Valentine? 🍯</title>
+
+  <!-- Open Graph tags for nice link previews -->
+  <meta property="og:title" content="Will You Bee My Valentine? 🍯">
+  <meta property="og:description" content="Someone special has a question for you...">
+  <meta property="og:image" content="photos/tree-cuddle.jpeg">
+  <meta property="og:type" content="website">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <!-- ===== SCREEN 1: THE ASK ===== -->
+    <section id="screen-ask" class="screen active">
+      <div class="screen__content">
+        <div class="photo-frame photo-frame--small">
+          <img src="photos/boat.jpeg" alt="Us on a boat" class="photo-frame__img">
+        </div>
+        <h1 class="title">Will you bee my Valentine? 🍯</h1>
+
+        <!-- Honey Bear Character -->
+        <div class="honey-bear bear--happy" id="honey-bear">
+          <div class="bear__head">
+            <div class="bear__ear bear__ear--left"></div>
+            <div class="bear__ear bear__ear--right"></div>
+            <div class="bear__face">
+              <div class="bear__eye bear__eye--left"></div>
+              <div class="bear__eye bear__eye--right"></div>
+              <div class="bear__nose"></div>
+              <div class="bear__mouth"></div>
+              <div class="bear__blush bear__blush--left"></div>
+              <div class="bear__blush bear__blush--right"></div>
+              <!-- Tears (hidden by default, shown in sad states) -->
+              <div class="bear__tear bear__tear--left"></div>
+              <div class="bear__tear bear__tear--right"></div>
+            </div>
+          </div>
+          <div class="bear__body">
+            <div class="bear__shirt"></div>
+            <div class="bear__belly"></div>
+            <div class="bear__arm bear__arm--left"></div>
+            <div class="bear__arm bear__arm--right"></div>
+          </div>
+          <div class="bear__legs">
+            <div class="bear__leg bear__leg--left"></div>
+            <div class="bear__leg bear__leg--right"></div>
+          </div>
+          <!-- Honey pot -->
+          <div class="bear__honey-pot">
+            <div class="honey-pot__body">
+              <span class="honey-pot__label">HUNNY</span>
+            </div>
+            <div class="honey-pot__rim"></div>
+            <div class="honey-pot__honey"></div>
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button class="btn btn--yes" data-answer="yes">Yes! 🍯</button>
+          <button class="btn btn--no" data-answer="no">No 😢</button>
+        </div>
+      </div>
+
+      <!-- Floating particles -->
+      <div class="particles" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===== SCREEN 2: FIRST NO ===== -->
+    <section id="screen-no1" class="screen">
+      <div class="screen__content">
+        <div class="photo-frame photo-frame--small photo-frame--tilt-right">
+          <img src="photos/cliffs-sunset.jpeg" alt="Us at the cliffs" class="photo-frame__img">
+        </div>
+        <h2 class="title">Oh bother... are you sure? 🥺</h2>
+
+        <div class="honey-bear-placeholder"></div>
+
+        <div class="buttons">
+          <button class="btn btn--yes" data-answer="yes">Yes, I'll be your Valentine! 🍯</button>
+          <button class="btn btn--no" data-answer="no">No 😢</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 3: SECOND NO ===== -->
+    <section id="screen-no2" class="screen">
+      <div class="screen__content">
+        <div class="photo-frame photo-frame--small photo-frame--tilt-left">
+          <img src="photos/three-sisters.jpeg" alt="Silly faces hiking" class="photo-frame__img">
+        </div>
+        <h2 class="title">But Honey Bear will be so sad... 🥺🍯</h2>
+
+        <div class="honey-bear-placeholder"></div>
+
+        <div class="buttons">
+          <button class="btn btn--yes" data-answer="yes">Okay fine, YES! 💛</button>
+          <button class="btn btn--no" data-answer="no">Still no...</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 4: THIRD NO (FINAL) ===== -->
+    <section id="screen-no3" class="screen">
+      <div class="screen__content">
+        <div class="photo-frame photo-frame--small photo-frame--tilt-right">
+          <img src="photos/cabin-cooking.jpeg" alt="Goofy cooking" class="photo-frame__img">
+        </div>
+        <h2 class="title">Pweeety pweety pweeease? 🥺🥺🥺</h2>
+
+        <div class="honey-bear-placeholder"></div>
+
+        <div class="buttons">
+          <button class="btn btn--yes" data-answer="yes">YES 😤💛</button>
+          <button class="btn btn--yes" data-answer="yes">YES 😤💛</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 5: CELEBRATION ===== -->
+    <section id="screen-celebration" class="screen">
+      <div class="screen__content">
+        <!-- Falling emoji rain -->
+        <div class="emoji-rain" aria-hidden="true"></div>
+
+        <div class="photo-frame photo-frame--hero">
+          <img src="photos/tree-cuddle.jpeg" alt="Us cuddling by the tree" class="photo-frame__img">
+        </div>
+
+        <blockquote class="quote">
+          "If you live to be a hundred, I want to live to be a hundred minus one day so I never have to live without you."
+        </blockquote>
+
+        <div class="honey-bear-placeholder"></div>
+
+        <!-- Memory gallery -->
+        <div class="gallery">
+          <div class="gallery__strip">
+            <div class="gallery__item gallery__item--tilt-left">
+              <img src="photos/sunset-coast.jpeg" alt="Sunset at the coast" class="gallery__img">
+            </div>
+            <div class="gallery__item gallery__item--tilt-right">
+              <img src="photos/tent.jpeg" alt="Camping in our tent" class="gallery__img">
+            </div>
+            <div class="gallery__item gallery__item--tilt-left">
+              <img src="photos/new-years.jpeg" alt="New Years celebration" class="gallery__img">
+            </div>
+            <div class="gallery__item gallery__item--tilt-right">
+              <img src="photos/rainy-picnic.jpeg" alt="Rainy day picnic" class="gallery__img">
+            </div>
+            <div class="gallery__item gallery__item--tilt-left">
+              <img src="photos/light-tunnel.jpeg" alt="Light tunnel" class="gallery__img">
+            </div>
+          </div>
+        </div>
+
+        <p class="final-text">Happy Valentine's Day 💛🍯</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,896 @@
+/* ===================================
+   MY VALENTINE — Honey Bear Theme
+   Mobile-first responsive styles
+   =================================== */
+
+/* --- Color Palette --- */
+:root {
+  --honey-gold: #F4C553;
+  --honey-dark: #D4A534;
+  --bear-red: #E74C3C;
+  --warm-cream: #FFF8E7;
+  --blush-pink: #FFB5B5;
+  --text-brown: #5D4037;
+  --honey-light: #FFE0A0;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Bubblegum Sans', cursive;
+  background-color: var(--warm-cream);
+  color: var(--text-brown);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Honeycomb background pattern */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, var(--honey-gold) 1px, transparent 1px),
+    radial-gradient(circle, var(--honey-gold) 1px, transparent 1px);
+  background-size: 30px 52px;
+  background-position: 0 0, 15px 26px;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Screen System --- */
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Fade transition classes */
+.screen.fade-out {
+  animation: fadeOut 0.4s ease forwards;
+}
+
+.screen.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.screen__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  max-width: 500px;
+  width: 100%;
+  gap: 1.2rem;
+}
+
+/* --- Typography --- */
+.title {
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  color: var(--text-brown);
+  line-height: 1.3;
+}
+
+.quote {
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  font-style: italic;
+  color: var(--honey-dark);
+  max-width: 400px;
+  line-height: 1.5;
+  padding: 0.5rem 1rem;
+  border-left: 3px solid var(--honey-gold);
+}
+
+.final-text {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  color: var(--honey-dark);
+  margin-top: 1rem;
+  padding-bottom: 3rem;
+}
+
+/* --- Buttons --- */
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+.btn {
+  font-family: 'Bubblegum Sans', cursive;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  min-height: 48px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn--yes {
+  background: var(--honey-gold);
+  color: var(--text-brown);
+  box-shadow: 0 4px 15px rgba(244, 197, 83, 0.4);
+}
+
+.btn--yes:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(244, 197, 83, 0.5);
+}
+
+.btn--no {
+  background: #f5f5f5;
+  color: #999;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.btn--no:hover {
+  background: #eee;
+}
+
+/* --- Photo Frames --- */
+.photo-frame {
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--honey-gold);
+  box-shadow: 0 4px 15px rgba(212, 165, 52, 0.3);
+  flex-shrink: 0;
+}
+
+.photo-frame--small {
+  width: 120px;
+  height: 120px;
+}
+
+.photo-frame--hero {
+  width: 220px;
+  height: 220px;
+  border-width: 4px;
+  box-shadow: 0 0 30px rgba(244, 197, 83, 0.5), 0 0 60px rgba(244, 197, 83, 0.2);
+  animation: photoReveal 1s ease-out;
+}
+
+.photo-frame--tilt-right {
+  transform: rotate(3deg);
+}
+
+.photo-frame--tilt-left {
+  transform: rotate(-3deg);
+}
+
+.photo-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =============================================
+   HONEY BEAR CHARACTER (Pure CSS)
+   ============================================= */
+.honey-bear {
+  position: relative;
+  width: 120px;
+  height: 170px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+/* Placeholder keeps layout space on screens where bear moves into */
+.honey-bear-placeholder {
+  width: 120px;
+  height: 170px;
+  flex-shrink: 0;
+}
+
+/* --- Head --- */
+.bear__head {
+  position: absolute;
+  width: 70px;
+  height: 65px;
+  background: var(--honey-gold);
+  border-radius: 50%;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+/* --- Ears --- */
+.bear__ear {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: var(--honey-dark);
+  border-radius: 50%;
+  top: -8px;
+  z-index: 2;
+}
+
+.bear__ear::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--honey-light);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.bear__ear--left {
+  left: 2px;
+}
+
+.bear__ear--right {
+  right: 2px;
+}
+
+/* --- Face --- */
+.bear__face {
+  position: absolute;
+  inset: 0;
+}
+
+/* Eyes */
+.bear__eye {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--text-brown);
+  border-radius: 50%;
+  top: 25px;
+  transition: all 0.3s ease;
+}
+
+.bear__eye--left {
+  left: 18px;
+}
+
+.bear__eye--right {
+  right: 18px;
+}
+
+/* Nose */
+.bear__nose {
+  position: absolute;
+  width: 10px;
+  height: 7px;
+  background: var(--text-brown);
+  border-radius: 50%;
+  top: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Mouth — a curved line */
+.bear__mouth {
+  position: absolute;
+  width: 16px;
+  height: 8px;
+  border-bottom: 2.5px solid var(--text-brown);
+  border-radius: 0 0 50% 50%;
+  top: 41px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: all 0.3s ease;
+}
+
+/* Blush circles */
+.bear__blush {
+  position: absolute;
+  width: 14px;
+  height: 9px;
+  background: var(--blush-pink);
+  border-radius: 50%;
+  top: 36px;
+  opacity: 0.6;
+}
+
+.bear__blush--left {
+  left: 8px;
+}
+
+.bear__blush--right {
+  right: 8px;
+}
+
+/* Tears — hidden by default */
+.bear__tear {
+  position: absolute;
+  width: 5px;
+  height: 8px;
+  background: #89CFF0;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  top: 34px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.bear__tear--left {
+  left: 16px;
+}
+
+.bear__tear--right {
+  right: 16px;
+}
+
+/* --- Body --- */
+.bear__body {
+  position: absolute;
+  width: 80px;
+  height: 65px;
+  background: var(--honey-gold);
+  border-radius: 50% 50% 45% 45%;
+  top: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+/* Belly — lighter circle */
+.bear__belly {
+  position: absolute;
+  width: 45px;
+  height: 40px;
+  background: var(--honey-light);
+  border-radius: 50%;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Red shirt */
+.bear__shirt {
+  position: absolute;
+  width: 70px;
+  height: 28px;
+  background: var(--bear-red);
+  border-radius: 10px 10px 35% 35%;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+/* Arms */
+.bear__arm {
+  position: absolute;
+  width: 22px;
+  height: 35px;
+  background: var(--honey-gold);
+  border-radius: 40%;
+  top: 8px;
+  z-index: 0;
+  transition: all 0.3s ease;
+}
+
+.bear__arm--left {
+  left: -10px;
+  transform: rotate(15deg);
+}
+
+.bear__arm--right {
+  right: -10px;
+  transform: rotate(-15deg);
+}
+
+/* --- Legs --- */
+.bear__legs {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 30px;
+  z-index: 1;
+}
+
+.bear__leg {
+  position: absolute;
+  width: 28px;
+  height: 22px;
+  background: var(--honey-gold);
+  border-radius: 50% 50% 45% 45%;
+  bottom: 0;
+}
+
+.bear__leg--left {
+  left: 2px;
+}
+
+.bear__leg--right {
+  right: 2px;
+}
+
+/* --- Honey Pot --- */
+.bear__honey-pot {
+  position: absolute;
+  right: -40px;
+  bottom: 5px;
+  width: 32px;
+  height: 28px;
+  z-index: 4;
+}
+
+.honey-pot__body {
+  width: 30px;
+  height: 22px;
+  background: #C4A35A;
+  border-radius: 2px 2px 8px 8px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.honey-pot__label {
+  font-size: 6px;
+  color: var(--text-brown);
+  font-family: 'Bubblegum Sans', cursive;
+  letter-spacing: 0.5px;
+}
+
+.honey-pot__rim {
+  width: 26px;
+  height: 6px;
+  background: #A8893A;
+  border-radius: 2px;
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.honey-pot__honey {
+  width: 18px;
+  height: 8px;
+  background: var(--honey-gold);
+  border-radius: 50% 50% 30% 30%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* =============================================
+   BEAR EMOTIONAL STATES
+   ============================================= */
+
+/* Happy (default) — gentle bounce */
+.bear--happy {
+  animation: gentleBounce 2s ease-in-out infinite;
+}
+
+/* Sad — frown, one tear */
+.bear--sad .bear__mouth {
+  border-bottom: none;
+  border-top: 2.5px solid var(--text-brown);
+  border-radius: 50% 50% 0 0;
+  top: 43px;
+}
+
+.bear--sad .bear__tear--left {
+  opacity: 1;
+  animation: tearFall 1.5s ease-in infinite;
+}
+
+.bear--sad .bear__eye {
+  height: 6px;
+}
+
+/* Sadder — more tears, slumped */
+.bear--sadder .bear__mouth {
+  border-bottom: none;
+  border-top: 2.5px solid var(--text-brown);
+  border-radius: 50% 50% 0 0;
+  top: 43px;
+  width: 20px;
+}
+
+.bear--sadder .bear__tear--left,
+.bear--sadder .bear__tear--right {
+  opacity: 1;
+  animation: tearFall 1.2s ease-in infinite;
+}
+
+.bear--sadder .bear__tear--right {
+  animation-delay: 0.4s;
+}
+
+.bear--sadder .bear__eye {
+  height: 5px;
+}
+
+.bear--sadder {
+  transform: scaleY(0.95);
+}
+
+/* Begging — puppy dog eyes, wobble */
+.bear--begging .bear__eye {
+  width: 12px;
+  height: 14px;
+  top: 22px;
+  /* Big puppy eyes */
+}
+
+.bear--begging .bear__eye::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  top: 2px;
+  right: 2px;
+  /* Shiny puppy eye highlight */
+}
+
+.bear--begging .bear__eye--left {
+  left: 14px;
+}
+
+.bear--begging .bear__eye--right {
+  right: 14px;
+}
+
+.bear--begging .bear__mouth {
+  border-bottom: none;
+  border-top: 2.5px solid var(--text-brown);
+  border-radius: 50% 50% 0 0;
+  top: 43px;
+}
+
+.bear--begging .bear__tear--left,
+.bear--begging .bear__tear--right {
+  opacity: 1;
+  animation: tearFall 1s ease-in infinite;
+}
+
+.bear--begging .bear__arm--left {
+  transform: rotate(-45deg) translateY(-10px);
+}
+
+.bear--begging .bear__arm--right {
+  transform: rotate(45deg) translateY(-10px);
+}
+
+.bear--begging {
+  animation: wobbleBeg 0.6s ease-in-out infinite;
+}
+
+/* Ecstatic — heart eyes, jumping */
+.bear--ecstatic .bear__eye {
+  width: 12px;
+  height: 11px;
+  background: var(--bear-red);
+  /* Make heart shape with pseudo-elements */
+  clip-path: path('M6 2 C6 0, 3 -1, 1.5 0.5 C0 2, 0 4, 6 7.5 C12 4, 12 2, 10.5 0.5 C9 -1, 6 0, 6 2');
+  border-radius: 0;
+  top: 24px;
+}
+
+.bear--ecstatic .bear__eye--left {
+  left: 16px;
+}
+
+.bear--ecstatic .bear__eye--right {
+  right: 16px;
+}
+
+.bear--ecstatic .bear__mouth {
+  width: 20px;
+  height: 10px;
+}
+
+.bear--ecstatic .bear__blush {
+  opacity: 0.8;
+}
+
+.bear--ecstatic .bear__arm--left {
+  transform: rotate(-60deg) translateY(-15px);
+}
+
+.bear--ecstatic .bear__arm--right {
+  transform: rotate(60deg) translateY(-15px);
+}
+
+.bear--ecstatic .bear__tear {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+.bear--ecstatic {
+  animation: jumpCelebrate 0.5s ease-in-out infinite;
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+
+/* Gentle idle bounce */
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Butt-scoot toward a button */
+@keyframes buttScootLeft {
+  0% { transform: translateX(0) rotate(0deg); }
+  10% { transform: translateX(-15px) rotate(-12deg); }
+  20% { transform: translateX(-30px) rotate(5deg); }
+  30% { transform: translateX(-50px) rotate(-8deg); }
+  40% { transform: translateX(-70px) rotate(5deg); }
+  50% { transform: translateX(-90px) rotate(-8deg); }
+  60% { transform: translateX(-110px) rotate(5deg); }
+  70% { transform: translateX(-120px) rotate(-5deg); }
+  80% { transform: translateX(-130px) rotate(3deg); }
+  90% { transform: translateX(-140px) rotate(-2deg); }
+  100% { transform: translateX(-150px) rotate(0deg); }
+}
+
+@keyframes buttScootRight {
+  0% { transform: translateX(0) rotate(0deg); }
+  10% { transform: translateX(15px) rotate(12deg); }
+  20% { transform: translateX(30px) rotate(-5deg); }
+  30% { transform: translateX(50px) rotate(8deg); }
+  40% { transform: translateX(70px) rotate(-5deg); }
+  50% { transform: translateX(90px) rotate(8deg); }
+  60% { transform: translateX(110px) rotate(-5deg); }
+  70% { transform: translateX(120px) rotate(5deg); }
+  80% { transform: translateX(130px) rotate(-3deg); }
+  90% { transform: translateX(140px) rotate(2deg); }
+  100% { transform: translateX(150px) rotate(0deg); }
+}
+
+.scoot-left {
+  animation: buttScootLeft 1.2s ease-in-out forwards !important;
+}
+
+.scoot-right {
+  animation: buttScootRight 1.2s ease-in-out forwards !important;
+}
+
+/* Screen fade transitions */
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Hero photo reveal */
+@keyframes photoReveal {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+    box-shadow: 0 0 0 rgba(244, 197, 83, 0);
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 30px rgba(244, 197, 83, 0.5), 0 0 60px rgba(244, 197, 83, 0.2);
+  }
+}
+
+/* Tear drop animation */
+@keyframes tearFall {
+  0% {
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+
+/* Begging wobble */
+@keyframes wobbleBeg {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+/* Celebration jump */
+@keyframes jumpCelebrate {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+/* Floating particles (hearts/honey) on landing page */
+@keyframes floatDown {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Emoji rain on celebration page */
+@keyframes emojiRain {
+  0% {
+    transform: translateY(-30px) rotate(0deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* --- Particles --- */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  top: -30px;
+  font-size: 1.2rem;
+  animation: floatDown linear infinite;
+  pointer-events: none;
+}
+
+/* --- Emoji Rain (Celebration) --- */
+.emoji-rain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.emoji-rain__drop {
+  position: absolute;
+  top: -40px;
+  font-size: 1.5rem;
+  animation: emojiRain linear infinite;
+  pointer-events: none;
+}
+
+/* =============================================
+   PHOTO GALLERY (Celebration)
+   ============================================= */
+.gallery {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gallery__strip {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  width: max-content;
+}
+
+.gallery__item {
+  flex-shrink: 0;
+  width: 140px;
+  height: 140px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid var(--honey-gold);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.gallery__item:hover {
+  transform: scale(1.05) rotate(0deg) !important;
+}
+
+.gallery__item--tilt-left {
+  transform: rotate(-3deg);
+}
+
+.gallery__item--tilt-right {
+  transform: rotate(3deg);
+}
+
+.gallery__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =============================================
+   RESPONSIVE — Tablet+
+   ============================================= */
+@media (min-width: 768px) {
+  .buttons {
+    flex-direction: row;
+    justify-content: center;
+    max-width: 450px;
+  }
+
+  .btn {
+    flex: 1;
+  }
+
+  .photo-frame--small {
+    width: 150px;
+    height: 150px;
+  }
+
+  .photo-frame--hero {
+    width: 280px;
+    height: 280px;
+  }
+
+  .honey-bear {
+    width: 140px;
+    height: 195px;
+  }
+
+  .honey-bear-placeholder {
+    width: 140px;
+    height: 195px;
+  }
+
+  .gallery__item {
+    width: 180px;
+    height: 180px;
+  }
+}
